@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SDG 9 — Home</title>
+
+  <link rel="stylesheet" href="./css/global.css"/>
+  <link rel="stylesheet" href="./css/sitemap.css" />
+  
+  </head>
+  <body>
+
+    <!-- This is the top menu that links to the main pages. -->
+    <header id="nav">
+      <div class="nav-inner">
+        <h1 class="brand">
+          <span class="brand-sdg">SDG</span>
+          <span class="brand-num">09</span>
+        </h1>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Open navigation">☰</button>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="./home.html">Home</a>
+          <a href="./gallery.html">Gallery</a>
+          <a href="./ais.html">AIS</a>
+          <a href="./contact.html">Contact</a>
+          <div class="nav-item">
+            <a href="#" class="nav-drop-trigger">Content</a>
+            <div class="dropdown-menu">
+              <a href="./content1.html">Content 1</a>
+              <a href="./content2.html">Content 2</a>
+              <a href="./content3.html">Content 3</a>
+              <a href="./content4.html">Content 4</a>
+            </div>
+          </div>
+          <a href="./sitemap.html" class="active">Sitemap</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- This is the first big section with the main welcome message. -->
+    <section id="top" class="hero">
+      <div class="hero-inner">
+
+        <div>
+          <div class="floating-island">
+            <span class="dot"></span> UN SUSTAINABLE DEVELOPMENT GOAL 09
+          </div>
+
+          <h1 class="hero-title">
+            Building sustainable<br />
+            <span class="hero-title-bar2">infrastructure.</span>
+          </h1>
+
+          <p class="hero-para">
+            SDG 9 advances resilient infrastructure, inclusive industrialization,
+            and the kind of innovation that makes everyday life more connected,
+            more equal, and more durable.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- This section explains why the topic is important. -->
+    <section class="section">
+
+      <section class="sitemap-section">
+        <div class="wrap">
+          <!-- Left column -->
+          <div class="intro">
+            <p class="eyebrow">Explore the structure</p>
+            <h1 class="headline">Everything, in one place.</h1>
+            <p class="lede">Start at the splash screen, arrive home, then follow the paths to each destination. The content section opens into four editorial pages.</p>
+            <a class="btn" href="./home.html">Go to home <span class="arrow">&#8599;</span></a>
+          </div>
+
+          <!-- Right column -->
+          <div class="card">
+            <div class="card-head">
+              <span class="card-label">Click a destination</span>
+              <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9.5" y="2.5" width="5" height="4" rx="1"/>
+                <rect x="2.5" y="15.5" width="5" height="4" rx="1"/>
+                <rect x="9.5" y="15.5" width="5" height="4" rx="1"/>
+                <rect x="16.5" y="15.5" width="5" height="4" rx="1"/>
+                <path d="M12 6.5v4M5 15.5v-3h14v3M12 12.5v3"/>
+              </svg>
+            </div>
+
+            <div class="tree-scroll">
+              <div class="tree">
+                <div class="node-row">
+                  <button class="node node-dark" data-node="splash"><span>Splash screen</span></button>
+                </div>
+                <div class="stem"></div>
+                <div class="node-row">
+                  <button class="node node-solid" data-node="home"><span>Home page</span></button>
+                </div>
+
+                <div class="rail" id="rail" aria-hidden="true"></div>
+
+                <div class="leaves">
+                  <button class="node node-outline" data-node="gallery"><span>Gallery</span></button>
+                  <button class="node node-outline" data-node="ais"><span>AIS</span></button>
+                  <button class="node node-outline" data-node="contact"><span>Contact</span></button>
+                  <button class="node node-outline" data-node="content" aria-expanded="true" aria-controls="content-group"><span>Content</span></button>
+                  <button class="node node-outline" data-node="page-editor"><span>Page editor</span></button>
+                  <button class="node node-solid" data-node="sitemap"><span>Sitemap</span></button>
+                </div>
+              </div>
+            </div>
+
+            <hr class="divider" />
+
+            <div class="content-group" id="content-group">
+              <button class="group-toggle" aria-expanded="true" aria-controls="content-pills">
+                <svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                <span>Content opens into</span>
+              </button>
+              <div class="pills" id="content-pills">
+                <a class="pill" href="./content1.html">Content 1 <span class="arrow">&#8599;</span></a>
+                <a class="pill" href="./content2.html">Content 2 <span class="arrow">&#8599;</span></a>
+                <a class="pill" href="./content3.html">Content 3 <span class="arrow">&#8599;</span></a>
+                <a class="pill" href="./content4.html">Content 4 <span class="arrow">&#8599;</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+    </section>
+
+    
+
+    <!-- This footer repeats useful links and project details. -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+
+          <div class="brand">
+            <span class="brand-sdg">SDG</span>
+            <span class="brand-num">09</span>
+          </div>
+
+          <p>Building a smarter, more sustainable future through innovation, industry, and resilient infrastructure.</p>
+        </div>
+
+        <div>
+          <p>Quick links</p>
+
+          <ul class="footer-links">
+            <li><a href="./pageEditor.html">Page Editor</a></li>
+            <li><a href="./home.html">Home Page</a></li>
+            <li><a href="./sitemap.html">SiteMap</a></li>
+          </ul>
+
+        </div>
+
+        <div>
+
+          <p class="footer-head">Personal Project Inspired from a Coursework</p>
+          <p class="footer-title">SDG 9 Website Project</p>
+          <p class="footer-desc">UN Sustainable Development Goals</p>
+        
+        </div>
+
+        <div>
+
+          <p class="footer-head">Made By</p>
+          <p class="footer-title">Dinod Maneesha Randil Peiris</p>
+          <p class="footer-desc"><a href="./contact.html" style="color:rgba(243, 239, 225, 0.8);">Click to Contact Me</a></p>
+        
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 SDG 9 Website</p>
+        <p>Made with care, for the goals.</p>
+      </div>
+
+    </footer>
+
+    <script src="./js/nav_bar.js"></script>
+    <script src="./js/script3.js"></script>
+  </body>
+</html>

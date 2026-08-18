@@ -1,0 +1,465 @@
+/* ================================================================
+   global.css — Combined site-wide stylesheet
+   This file merges the former global.css, nav_bar.css, and
+   footer.css into a single stylesheet. Section headers below mark
+   where each former file begins.
+   ================================================================ */
+
+/* ------------------------------------------------------------------
+   SECTION 1 — Global styles (formerly global.css)
+   ------------------------------------------------------------------ */
+
+/* Additional information */
+/* 1rem = 16px */
+/* These variables store colors, sizes, and effects used across the site. */
+
+:root {
+    /* Dark green shades for main sections and headings. */
+    --d1-green: #1f3a2a;
+    --d2-green: #1a3c2a;
+    --d3-green: #2d5a3d;
+    --d4-green: #5a6b5e;
+    /* Light green shades for accents and highlights. */
+    --l1-green: #c1e2be;
+    --l2-green: #a0c49d;
+    --l3-green: #94b392;
+
+    /* White and cream tones for text and backgrounds. */
+    --v1-white: #ffffff;
+    --v2-white: #f7f5ee;
+    --v3-white: #ecebe2;
+    --v4-white: #e0ddd1;
+
+    /* Gray shades for secondary text. */
+    --v1-gray: #4d4d4d;
+    --v2-gray: #757575;
+    --v3-gray: #a7a7a7;
+    --v4-gray: #cacaca;
+
+    /* Transparent colors for soft overlays. */
+    --v1-trans: #ffffff00;
+    --v2-trans: #ffffff46;
+    --v3-trans: #ffffffc0;
+
+    /* Background colors for glassy or dark overlays. */
+    --glass-background: #0000003b;
+    --v2-glass-background: #00000077;
+
+    /* The main green gradient used for hero sections. */
+    --hero: linear-gradient(135deg, #1a3c2a 0%, #245238 60%, #2d6a45 100%);
+
+    /* Rounded corner sizes for cards and buttons. */
+    --v1-border-radius: 50px;
+    --v2-border-radius: 25px;
+    --v3-border-radius: 5px;
+
+    /* A soft shadow used under boxes and images. */
+    --shadow: 0 2px 4px rgba(31,58,42,.08);
+
+    /* Shared theme tokens used by the home page. */
+    --forest: #1a3c2a;
+    --moss: #2d5a3d;
+    --accent: #a0c49d;
+    --bg: #f7f5ee;
+    --fg: #1f3a2a;
+    --muted-bg: #ecebe2;
+    --muted-fg: #5a6b5e;
+    --card: #ffffff;
+    --border: #e0ddd1;
+    --gradient-hero: linear-gradient(135deg, #1a3c2a 0%, #245238 60%, #2d6a45 100%);
+    --shadow-soft: 0 1px 2px rgba(31,58,42,.06), 0 8px 24px -12px rgba(31,58,42,.12);
+    --shadow-elev: 0 2px 4px rgba(31,58,42,.08), 0 20px 40px -20px rgba(31,58,42,.25);
+    --radius: 1.25rem;
+    --radius-lg: 1.75rem;
+}
+
+/* Reset styles for a clean start. */
+* {
+    box-sizing: border-box;
+}
+
+*::before {
+    box-sizing: border-box;
+}
+
+*::after {
+    box-sizing: border-box;
+}
+
+/* Basic page and text styling. */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Fira Sans', system-ui, sans-serif;
+    background: var(--v2-white);
+    line-height: 1.55;
+}
+
+h1, h2, h3 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-weight: 400;
+    margin: 0;
+    line-height: 1.1;
+}
+
+p {
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+
+#main-content {
+    margin: 0 auto;
+    padding: 0;
+}
+
+#back-color {
+    background: var(--hero);
+    width: 100%;
+    max-height: fit-content;
+}
+
+#gallery-head {
+    max-width: 1200px;
+    margin: 0 auto 1.5rem;
+    padding: 4rem 1.5rem 2dvb;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.floating-island {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--v2-white);
+    margin: 1rem 0 1px;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    border: 1px solid var(--v2-trans);
+    background: rgba(255,255,255,.05);
+    padding: .35rem .75rem;
+    border-radius: 999px;
+    width: fit-content;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--l1-green);
+}
+
+.hero-title {
+    font-size: clamp(2.75rem, 6vw, 5.25rem);
+    color: var(--v1-white);
+    line-height: 1.02;
+}
+
+.hero-title-bar2 {
+    font-style: italic;
+    color: var(--l2-green);
+}
+
+.hero-para {
+    margin: 1.25rem 0;
+    max-width: 50vw;
+    color: rgba(255,255,255,.78);
+    font-size: 17px;
+}
+
+/* ------------------------------------------------------------------
+   SECTION 2 — Navigation bar styles (formerly nav_bar.css)
+   ------------------------------------------------------------------ */
+
+:root {
+  --nav-bg: rgba(26, 60, 42, 0.96);
+  --nav-fg: #f7f5ee;
+  --nav-muted: rgba(247, 245, 238, 0.8);
+  --nav-accent: #a0c49d;
+  --nav-border: rgba(255, 255, 255, 0.14);
+}
+
+#nav {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+}
+
+#nav.static {
+  position: absolute;
+  inset: 0 0 auto 0;
+  max-width: 1200px;
+  background: transparent;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+#nav .nav-inner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  position: relative;
+  padding: 0;
+}
+
+#nav .brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .35rem;
+  flex-shrink: 0;
+}
+
+#nav .brand-sdg,
+#nav .brand-num {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+#nav .brand-sdg {
+  color: #fff;
+}
+
+#nav .brand-num {
+  color: var(--nav-accent);
+}
+
+#nav .nav-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.35rem;
+  margin-left: auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+#nav .nav-links > a,
+#nav .nav-links .nav-item > a {
+  position: relative;
+  font-size: .9rem;
+  letter-spacing: .02em;
+  color: var(--nav-muted);
+  transition: color .2s ease;
+  padding: .25rem 0;
+}
+
+#nav .nav-links > a:hover,
+#nav .nav-links > a.active,
+#nav .nav-links .nav-item > a:hover,
+#nav .nav-links .nav-item > a.active {
+  color: #fff;
+}
+
+#nav .nav-links .nav-item {
+  position: relative;
+}
+
+#nav .nav-links .dropdown-menu {
+  position: absolute;
+  top: calc(100% + .5rem);
+  left: 0;
+  min-width: 11rem;
+  display: none;
+  flex-direction: column;
+  gap: .35rem;
+  padding: .6rem;
+  background: rgba(255,255,255,0.96);
+  border: 1px solid var(--nav-border);
+  border-radius: .75rem;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.16);
+}
+
+#nav .nav-links .nav-item:hover .dropdown-menu,
+#nav .nav-links .nav-item:focus-within .dropdown-menu,
+#nav .nav-links .nav-item.open .dropdown-menu {
+  display: flex;
+}
+
+#nav .nav-links .dropdown-menu a {
+  color: var(--nav-bg);
+  padding: .4rem .5rem;
+  border-radius: .45rem;
+}
+
+#nav .nav-links .dropdown-menu a:hover {
+  background: rgba(160, 196, 157, 0.2);
+  color: var(--nav-bg);
+}
+
+#nav .nav-toggle {
+  display: none;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: transparent;
+  color: #fff;
+  border-radius: .5rem;
+  padding: .45rem .6rem;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 700px) {
+  #nav {
+    padding: 1rem;
+  }
+
+  #nav .nav-links {
+    display: none;
+    position: absolute;
+    top: calc(100% + .75rem);
+    right: 0;
+    left: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .35rem;
+    margin-left: 0;
+    padding: .75rem;
+    background: rgba(26, 60, 42, 0.98);
+    border: 1px solid var(--nav-border);
+    border-radius: 1rem;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+  }
+
+  #nav .nav-links.open {
+    display: flex;
+  }
+
+  #nav .nav-links > a,
+  #nav .nav-links .nav-item > a {
+    width: 100%;
+    padding: .5rem 0;
+  }
+
+  #nav .nav-links .nav-item {
+    width: 100%;
+  }
+
+  #nav .nav-links .dropdown-menu {
+    position: static;
+    display: none;
+    margin-top: .25rem;
+    margin-left: .75rem;
+    background: rgba(255,255,255,0.95);
+  }
+
+  #nav .nav-links .nav-item.open .dropdown-menu {
+    display: flex;
+  }
+
+  #nav .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* ------------------------------------------------------------------
+   SECTION 3 — Footer styles (formerly footer.css)
+   ------------------------------------------------------------------ */
+
+:root {
+  --footer-bg: #2d5a3d;
+  --footer-fg: #f3efe1;
+  --footer-muted: rgba(243, 239, 225, 0.75);
+  --footer-link: rgba(243, 239, 225, 0.8);
+  --footer-accent: #a0c49d;
+}
+
+footer {
+  margin-top: 5%;
+  background: var(--footer-bg);
+  color: var(--footer-fg);
+}
+
+.footer-grid {
+  padding: 3rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 5fr 3fr 4fr 4fr;
+    padding: 3rem 2.5rem;
+  }
+}
+
+.footer-brand p {
+  margin-top: .75rem;
+  font-size: .9rem;
+  color: var(--footer-muted);
+  max-width: 22rem;
+}
+
+.footer-brand .brand-sdg {
+  color: #fff;
+  font-size: 1.85rem;
+}
+
+.footer-brand .brand-num {
+  color: var(--footer-accent);
+  font-size: 1.85rem;
+}
+
+.footer-links {
+  margin-top: .75rem;
+  display: grid;
+  gap: .5rem;
+  font-size: .9rem;
+}
+
+.footer-links a {
+  color: var(--footer-link);
+}
+
+.footer-links a:hover {
+  color: var(--footer-accent);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,.15);
+  font-size: .75rem;
+  color: rgba(243,239,225,.6);
+}
+
+.footer-title {
+  color: var(--footer-link);
+  font-size: 13px;
+  margin: 0.5rem 0;
+}
+
+.footer-desc {
+  color: var(--footer-link);
+  font-size: 13px;
+}

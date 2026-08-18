@@ -1,0 +1,395 @@
+/* ================================================================
+   pageEditor.css — Modern, clean Page Editor
+   Styled to match the SDG 9 design system used across the Home,
+   Gallery, AIS, Contact and Content pages (shared green palette,
+   cream background, serif headings, Fira Sans body, pill buttons,
+   soft shadows, rounded cards).
+   ================================================================ */
+
+:root {
+  /* Green palette — mirrors global.css tokens */
+  --pe-forest:      #1a3c2a;   /* deepest green */
+  --pe-forest-deep: #1f3a2a;
+  --pe-moss:        #2d5a3d;
+  --pe-sage:        #a0c49d;
+  --pe-sage-light:  #c1e2be;
+  --pe-sage-soft:   #94b392;
+
+  /* Neutrals */
+  --pe-cream:      #f7f5ee;
+  --pe-muted-bg:   #ecebe2;
+  --pe-border:     #e0ddd1;
+  --pe-card:       #ffffff;
+  --pe-fg:         #1f3a2a;
+  --pe-muted-fg:   #5a6b5e;
+  --pe-gray:       #4d4d4d;
+  --pe-gray-light: #757575;
+
+  /* Effects */
+  --pe-gradient: linear-gradient(135deg, #1a3c2a 0%, #245238 60%, #2d6a45 100%);
+  --pe-radius:     1.25rem;   /* 20px */
+  --pe-radius-lg:   1.75rem;   /* 28px */
+  --pe-radius-pill: 999px;
+  --pe-shadow-soft: 0 1px 2px rgba(31,58,42,.06), 0 8px 24px -12px rgba(31,58,42,.12);
+  --pe-shadow-elev: 0 2px 4px rgba(31,58,42,.08), 0 20px 40px -20px rgba(31,58,42,.25);
+
+  --pe-display: "DM Serif Display", Georgia, serif;
+}
+
+/* --- Basics --- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Fira Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--pe-cream);
+  color: var(--pe-fg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--pe-radius);
+}
+
+/* ------------------------------------------------------------------
+   Navigation backdrop
+   Keeps the dark green gradient behind the absolute-positioned
+   #nav from global.css (pageEditor has no hero beneath it).
+   ------------------------------------------------------------------ */
+#nav-outer {
+  
+  width: 100%;
+  height: 96px;
+  background: var(--pe-gradient);
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: 0 6px 24px -18px rgba(26, 60, 42, .5);
+}
+
+/* ------------------------------------------------------------------
+   Page layout — main content + sticky sidebar
+   ------------------------------------------------------------------ */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: 2.25rem;
+  align-items: start;
+}
+
+main  { grid-column: 1; grid-row: 1; min-width: 0; }
+aside { grid-column: 2; grid-row: 1; }
+
+@media (max-width: 920px) {
+  .container {
+    grid-template-columns: 1fr;
+    padding: 2rem 1.25rem 3.5rem;
+    gap: 1.75rem;
+  }
+  main  { grid-column: 1; grid-row: auto; }
+  aside { grid-column: 1; grid-row: auto; position: static; }
+}
+/* ------------------------------------------------------------------
+   Content cards (main)
+   ------------------------------------------------------------------ */
+main section {
+  background: var(--pe-card);
+  border: 1px solid var(--pe-border);
+  border-radius: var(--pe-radius-lg);
+  box-shadow: var(--pe-shadow-soft);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  margin: 0 0 1.5rem;
+  transition: box-shadow .3s ease, transform .3s ease;
+}
+
+main section:hover {
+  box-shadow: var(--pe-shadow-elev);
+  transform: translateY(-3px);
+}
+
+/* Section title (e.g. "Home page") */
+main section > h2 {
+  font-family: var(--pe-display);
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 400;
+  letter-spacing: -.01em;
+  line-height: 1.12;
+  color: var(--pe-forest);
+  margin: 0 0 1.25rem;
+  padding-bottom: 1rem;
+  position: relative;
+}
+
+main section > h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 3.5rem;
+  height: 3px;
+  border-radius: var(--pe-radius-pill);
+  background: var(--pe-sage);
+}
+
+/* Eyebrow-style labels ("Technical Description", "Accessibility", …) */
+main section h3 {
+  font-family: "Fira Sans", system-ui, sans-serif;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--pe-moss);
+  margin: 1.75rem 0 .4rem;
+}
+
+/* Body text */
+main section p {
+  color: var(--pe-muted-fg);
+  margin-top: .65rem;
+  max-width: 46rem;
+}
+
+main section strong { color: var(--pe-forest); }
+
+/* inline code (used for tags) */
+main section code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: .85em;
+  background: var(--pe-muted-bg);
+  border: 1px solid var(--pe-border);
+  padding: .1rem .4rem;
+  border-radius: .35rem;
+  color: var(--pe-forest);
+}
+
+/* inline "Link to the page" links */
+main section p a {
+  color: var(--pe-moss);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color .2s ease, color .2s ease;
+}
+main section p a:hover { text-decoration-color: var(--pe-sage); color: var(--pe-forest-deep); }
+
+/* ------------------------------------------------------------------
+   References list
+   ------------------------------------------------------------------ */
+main section .ref {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: .75rem;
+}
+
+main section .ref li {
+  position: relative;
+  background: var(--pe-muted-bg);
+  border: 1px solid var(--pe-border);
+  border-radius: var(--pe-radius);
+  padding: .9rem 1.1rem .9rem 2.6rem;
+  color: var(--pe-muted-fg);
+  font-size: .9rem;
+  line-height: 1.65;
+  transition: background .2s ease, transform .2s ease;
+}
+
+main section .ref li:hover {
+  background: #fff;
+  transform: translateX(3px);
+}
+
+main section .ref li::before {
+  content: "";
+  position: absolute;
+  left: 1.1rem;
+  top: 1.2rem;
+  width: .55rem;
+  height: .55rem;
+  border-radius: var(--pe-radius-pill);
+  background: var(--pe-sage);
+}
+
+main section .ref a {
+  color: var(--pe-moss);
+  font-weight: 500;
+  word-break: break-word;
+}
+main section .ref a:hover { text-decoration: underline; }
+/* ------------------------------------------------------------------
+   Sidebar (page index)
+   ------------------------------------------------------------------ */
+aside {
+  position: sticky;
+  top: 1.5rem;
+  background: var(--pe-card);
+  border: 1px solid var(--pe-border);
+  border-radius: var(--pe-radius-lg);
+  box-shadow: var(--pe-shadow-soft);
+  padding: 1.75rem;
+}
+
+aside h3 {
+  font-family: var(--pe-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--pe-forest);
+  margin: 0 0 1rem;
+  padding-bottom: .85rem;
+  border-bottom: 1px solid var(--pe-border);
+}
+
+/* root index list */
+.top-level-ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* the "Student N / other" label rows without links */
+.top-level-ul > li {
+  border-radius: .6rem;
+}
+
+.top-level-ul > li:not(:has(a)) {
+  background: var(--pe-muted-bg);
+  font-weight: 600;
+  color: var(--pe-forest);
+  padding: .45rem .65rem;
+  margin-bottom: .15rem;
+}
+
+/* nested link group (page jump links) */
+.top-level-ul > ul {
+  list-style: none;
+  margin: .2rem 0 .4rem;
+  padding: .15rem 0 .2rem .85rem;
+  border-left: 2px solid var(--pe-sage);
+  display: grid;
+  gap: .1rem;
+}
+
+/* index links */
+aside ul a {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .42rem .55rem;
+  border-radius: .55rem;
+  color: var(--pe-muted-fg);
+  font-size: .9rem;
+  transition: background .2s ease, color .2s ease, padding-left .2s ease;
+}
+
+aside ul a:hover {
+  background: rgba(160, 196, 157, .22);
+  color: var(--pe-forest);
+  padding-left: .8rem;
+}
+
+aside ul a:hover::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: var(--pe-radius-pill);
+  background: var(--pe-moss);
+}
+
+/* ------------------------------------------------------------------
+   Tables (kept clean to match the theme)
+   ------------------------------------------------------------------ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  overflow: hidden;
+  border: 1px solid var(--pe-border);
+  border-radius: var(--pe-radius);
+  background: var(--pe-card);
+}
+
+thead {
+  background: var(--pe-forest);
+  color: #fff;
+}
+
+thead th {
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+
+th, td {
+  border: 1px solid var(--pe-border);
+  padding: .75rem 1rem;
+  text-align: left;
+  color: var(--pe-muted-fg);
+}
+
+th { color: #fff; }
+
+tbody tr:nth-child(even) { background: var(--pe-muted-bg); }
+tbody tr:hover { background: var(--pe-sage-light); }
+
+/* ------------------------------------------------------------------
+   Small centred author block (legacy — kept aligned with theme)
+   ------------------------------------------------------------------ */
+.stud {
+  text-align: center;
+  background: var(--pe-forest);
+  color: #fff;
+  border-radius: var(--pe-radius);
+  padding: 1.5rem 1rem;
+  margin-bottom: 1.5rem;
+}
+.stud h1, .stud p { margin: .2rem 0; color: inherit; }
+
+/* ------------------------------------------------------------------
+   "Go top" floating button
+   ------------------------------------------------------------------ */
+.top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 900;
+  margin: 0;
+}
+
+.top a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .7rem 1.35rem;
+  background: var(--pe-forest);
+  color: #fff;
+  border-radius: var(--pe-radius-pill);
+  font-size: .85rem;
+  font-weight: 600;
+  box-shadow: var(--pe-shadow-elev);
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.top a::before { content: "↑"; font-size: 1rem; line-height: 1; }
+
+.top a:hover {
+  background: var(--pe-moss);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(31, 58, 42, .35);
+}
+
+@media (max-width: 640px) {
+  .top { right: 1rem; bottom: 1rem; }
+}
+
+#side_bar_outer_nav{
+  max-width: 300px;
+  width: 100%;
+}
+

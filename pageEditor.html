@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Editor Student - provide your student name</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Fira+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./css/pageEditor.css"> <!-- External CSS link -->
+    <link rel="stylesheet" href="./css/global.css">
+    
+
+</head>
+<body id="top">
+    
+    <!-- Update the header and the footer to be consistent with the rest of the pages you implemented Optional -->
+    <div id="nav-outer">
+        <header id="nav">
+            <div class="nav-inner">
+                <h1 class="brand">
+                <span class="brand-sdg">SDG</span>
+                <span class="brand-num">09</span>
+                </h1>
+
+                <button class="nav-toggle" id="navToggle" aria-label="Open navigation">☰</button>
+
+                <nav class="nav-links" id="navLinks">
+                <a href="./home.html">Home</a>
+                <a href="./gallery.html">Gallery</a>
+                <a href="./ais.html">AIS</a>
+                <a href="./contact.html">Contact</a>
+                <div class="nav-item">
+                    <a href="#" class="nav-drop-trigger">Content</a>
+                    <div class="dropdown-menu">
+                    <a href="./content1.html">Content 1</a>
+                    <a href="./content2.html">Content 2</a>
+                    <a href="./content3.html">Content 3</a>
+                    <a href="./content4.html">Content 4</a>
+                    </div>
+                </div>
+                <a href="./sitemap.html">Sitemap</a>
+                </nav>
+            </div>
+        </header>
+
+    </div>
+
+    <div class="container">
+        <!-- Main content area -->
+        <main>
+
+            <!-- Update those first three sections for the pages you were responsible to implement -->
+
+            <section>
+                <h2 id="home">Home page</h2>
+                    <h3>Technical Description</h3>
+                        <p>The Home Page was developed using a clear HTML structure consisting of a <b><code>&lt;header&gt;</code></b>, 
+                            <b><code>&lt;nav&gt;</code></b>, <b><code>&lt;main&gt;</code></b>, and <b><code>&lt;footer&gt;</code></b>. 
+                            The content is divided into sections, such as hero banner, informational cards, featured content, 
+                            and an interactive gallery. CSS was used to create a responsive layout with Flexbox and CSS Grid. A consistent 
+                            colour palette inspired by SDG 9 was applied throughout the page to maintain a professional appearance. Hover effects, 
+                            rounded corners, and spacing were used to improve the visual design and user experience. Media queries were implemented 
+                            to ensure the page adapts correctly to desktop, tablet, and mobile devices. Users can interact with gallery images, 
+                            which provide navigation to the corresponding content pages. This improves user engagement while keeping navigation intuitive.</p>
+
+                    <h3>Accessibility</h3>
+                        <p>Accessibility was considered throughout the Home Page design. All images include meaningful alternative  
+                            text so screen readers can describe their content. Heading elements follow a logical hierarchy to improve 
+                            navigation for assistive technologies. Colour choices provide sufficient contrast between text and backgrounds, 
+                            while responsive layouts ensure content remains readable across different screen sizes.</p>
+                    
+                    <h3>Link to the page</h3>
+                        <p><a href="./home.html">Home Page</a> click to open the actual page.</p>
+            </section>
+
+            <section>
+                <h2 id="gallery">Gallery Page</h2>
+                    <h3>Technical Description</h3>
+                        <p>The Gallery Page displays a collection of thumbnail images related to Sustainable Development Goal 9. Each 
+                            gallery item represents a specific topic and allows users to view additional information through an 
+                            interactive image preview. HTML containers and semantic elements were used to organise the gallery into a 
+                            structured layout.</p> 
+
+                        <p>CSS Grid was used to create a flexible image gallery that automatically adjusts across different screen sizes. 
+                            Images include hover animations to improve user interaction, while CSS transitions provide smooth visual 
+                            effects. A popup overlay was styled using CSS to display enlarged images without navigating away 
+                            from the page.</p> 
+
+                        <p>JavaScript controls the interactive gallery. When users click a thumbnail image, JavaScript displays an enlarged 
+                            version together with its related information inside a popup window. Clicking the popup closes it, 
+                            creating a simple and user-friendly experience.</p> 
+
+                    <h3>Accessibility</h3>
+                        <p>All gallery images include descriptive alternative text to support screen readers. The gallery layout maintains
+                             consistent spacing and readable text sizes across devices. Interactive elements are clearly visible, 
+                             while responsive design ensures the gallery remains usable on desktop, tablet, and mobile screens.</p>
+                        
+                    <h3>Link to the page</h3>
+                        <p><a href="./gallery.html">Gallery Page</a> click to open the actual page.</p>
+            </section>
+
+            <section>
+                <h2 id="ais">Action Impact Simulator</h2>
+                    <h3>Technical Description</h3>
+                        <p>The Action Impact Simulator presents nine interactive funding actions arranged across three
+                            thematic pillars — Infrastructure, Industry, and Innovation. Each action card carries a point
+                            value (1 or 2 points) and a short description of the intervention. The page is organised into
+                            semantic sections: a hero banner, a simulator layout with a card grid and a results panel, and
+                            a legend that introduces the three impact tiers. JavaScript is used to generate the content
+                            dynamically from an array of action objects, so the cards and tier legend can be added to or
+                            updated without editing the HTML markup directly.</p>
+
+                        <p>Interaction is handled entirely with JavaScript. When the user clicks a card it is added to
+                            — or removed from — a selected set, its state label updates to "Funded", and the total score
+                            is recalculated. The score drives a progress bar and five illustrative metrics (CO&#8322;
+                            avoided, people newly connected, clean-industry jobs, R&amp;D intensity and resilience index),
+                            all scaled in proportion to the score. As the score passes 6 and 12 points, the page moves
+                            between three impact tiers, swapping the background scene and updating the verdict text.
+                            CSS keeps the layout responsive, animates the score bar, and applies smooth transitions
+                            between tiers.</p>
+
+                    <h3>Accessibility</h3>
+                        <p>Each action card is a real button element that exposes its selected state through
+                            <b><code>aria-pressed</code></b>, so assistive technologies can communicate whether a choice has been made. Colour is not
+                            the only indicator of a funded action, as a "Funded" label also appears on an active card. Tier
+                            images include descriptive alternative text, headings follow a logical hierarchy, and the colour
+                            palette keeps text readable against its background. A reduced-motion media query shortens the
+                            transitions for users who prefer less movement.</p>
+
+                    <h3>Link to the page</h3>
+                        <p><a href="./ais.html">Action Impact Simulator</a> click to open the actual page.</p>
+            </section>
+
+            <section>
+                <h2 id="contact">Contact Page</h2>
+                    <h3>Technical Description</h3>
+                        <p>The Contact Page is structured as a semantic document using a header, main, and footer. The
+                            hero section contains a profile photograph shown in a circular frame, a "floating island"
+                            badge, the developer's name as the main heading, and a badge card with a short professional
+                            introduction. Below the hero a stats strip highlights quick facts such as projects completed
+                            and certificates earned. The page then moves through a social section, a portfolio
+                            call-to-action, and a final contact information area listing an email address, mobile number,
+                            and location.</p>
+
+                        <p>CSS is used to create a clean, responsive layout. The hero uses the site-wide green gradient,
+                            a circular profile image with a shadow, and a responsive grid that stacks the elements on
+                            smaller screens. A strip of tiles, hover-lift social and contact cards, and a smooth
+                            transform on interaction give the content a modern feel. Media queries in the stylesheet
+                            reorganise the layout for tablet and mobile devices, while shared colour tokens in the global
+                            stylesheet keep the appearance consistent with the rest of the site.</p>
+
+                    <h3>Accessibility</h3>
+                        <p>The profile image includes meaningful alternative text, and headings, such as the developer's
+                            name, follow a logical visual order for assistive technologies. Links and buttons carry clear
+                            labels that describe their purpose, and interactive cards are styled so the reachable target
+                            is obvious. Colour choices keep the text readable against the green and cream backgrounds, and
+                            media queries ensure the content stays usable and well spaced across different screen sizes.</p>
+
+                    <h3>Link to the page</h3>
+                        <p><a href="./contact.html">Contact Page</a> click to open the actual page.</p>
+            </section>
+
+            <section>
+                <h2 id="content">Content Pages</h2>
+                    <h3>Technical Description</h3>
+                        <p>The Content Page focuses on Sustainable Transportation Infrastructure and is organised into multiple sections 
+                            using HTML elements. Internal navigation links allow users to move quickly between different topics, 
+                            while a fixed "Go to Top" button improves navigation on longer pages.</p> 
+
+                        <p>CSS was used to create a clean reading experience with consistent typography, spacing, responsive images, and 
+                            section layouts. Images include borders, and responsive sizing to improve presentation while 
+                            maintaining compatibility across different devices. CSS positioning was also used to implement the fixed 
+                            navigation button.</p> 
+
+                    <h3>Accessibility</h3>
+                        <p>Accessibility features include descriptive headings arranged in hierarchical order, meaningful alternative 
+                            text for every image, readable font sizes, sufficient colour contrast, and internal navigation links that 
+                            improve usability. The page structure also supports screen readers by using semantic HTML elements and 
+                            logical document organisation.</p>
+ 
+                    <h3>Link to the page</h3>
+                        <p><a href="./content1.html">Content Page 01</a> click to open the actual page.</p>
+                        <p><a href="./content2.html">Content Page 02</a> click to open the actual page.</p>
+                        <p><a href="./content3.html">Content Page 03</a> click to open the actual page.</p>
+                        <p><a href="./content4.html">Content Page 04</a> click to open the actual page.</p>
+            </section>
+
+            <section>
+                <h2 id="sitemap">Sitemap</h2>
+                    <h3>Technical Description</h3>
+                        <p>The Sitemap page gives visitors a single interactive overview of the whole website. The main
+                            section is split into two columns: a left column with a heading, a short explanation, and a
+                            button linking to the home page, and a right column containing an interactive card. Inside the
+                            card, a central navigation node connects to a row of destination nodes — Gallery, AIS,
+                            Contact, SiteMap, the page editor and the Sitemap itself. A drawer that can be expanded by the
+                            user exposes a set of pills linking to the individual content pages.</p>
+
+                        <p>The interactive connections are implemented in JavaScript. On load the script measures the
+                            position of each node and draws the connecting rail, and it recalculates the positions when
+                            the window is resized so the lines stay aligned. Clicking any node navigates the visitor to
+                            the matching page, while the Content node toggles an open or closed disclosure with its own
+                            expanded-state. CSS styles the circular nodes, the connector rail, the pills, and collapses
+                            the two-column layout into a single column on smaller screens.</p>
+
+                    <h3>Accessibility</h3>
+                        <p>Each node is a real button so it can be reached and activated with the keyboard alone, and a
+                            visible focus outline shows the current position for keyboard users. The disclosure is
+                            exposed through an <b><code>aria-expanded</code></b> state and is announced by screen readers. Headings follow a logical
+                            order, the pills use descriptive text that matches their destination, and the layout responds
+                            to give the map a usable, uncluttered presentation on desktop and mobile devices.</p>
+
+                    <h3>Link to the page</h3>
+                        <p><a href="./sitemap.html">Sitemap</a> click to open the actual page.</p>
+            </section>
+
+            <section>
+                <h2 id="challenge"> Challenges and Lessons Learned</h2>
+                    <p>One of the main challenges was creating responsive layouts that worked well across desktop, tablet, and mobile 
+                        devices. Some sections appeared correctly on desktop but became disorganised on smaller screens. This was 
+                        resolved by using CSS media queries, Flexbox, and Grid layouts to reorganise page elements for different screen 
+                        sizes.</p> 
+
+                    <p>Another challenge involved implementing the interactive gallery. Initially, displaying enlarged images together 
+                        with their descriptions proved difficult. After refining the JavaScript logic and simplifying the code structure, 
+                        the popup gallery became easier to maintain and understand.</p> 
+
+                    <p>Throughout the project, I gained practical experience with responsive web design, semantic HTML, CSS layout 
+                        techniques, and basic JavaScript event handling. I also learned the importance of planning page structure before 
+                        implementation and testing pages regularly on different screen sizes.</p> 
+            </section>
+
+            <section>
+                <h2 id="compliance"> Compliance</h2>
+                    <p>The developed pages were designed to follow good web development practices and basic accessibility principles. Semantic 
+                        HTML elements were used to improve document structure, while descriptive alternative text was provided for all images. 
+                        Colour combinations were selected to maintain sufficient readability.</p> 
+
+                    <p>Only appropriate content relevant to Sustainable Development Goal 9 was included. Royalty-free images were used where 
+                        applicable, and all external resources were referenced appropriately. Personal or copyrighted material was not intentionally 
+                        included without acknowledgement. The pages were also designed to validate against HTML and CSS standards to improve 
+                        compatibility across modern web browsers.</p>
+                    
+            </section>
+
+            <section>
+                <h2 id="ref">References</h2>
+                <p>Provide links to resources you used following a consistent format (e.g., APA, MLA, or a simplified style). For example:<br><br>
+                    <ul class="ref">
+                        <li>Goal 9: Industry, innovation and infrastructure. (no date). <i>The Global Goals.</i> Available at: <a href="https://globalgoals.org/goals/9-industry-innovation-and-infrastructure/">https://globalgoals.org/goals/9-industry-innovation-and-infrastructure/</a> [Accessed 14 June 2026].</li>
+                        <li>Industry, innovation & infrastructure | SDG 9: Industry, innovation & infrastructure. (no date). <i>Atlas of Sustainable Development Goals 2023.</i> Available at: <a href="https://datatopics.worldbank.org/sdgatlas/goal-9-industry-innovation-and-infrastructure/?lang=en">https://datatopics.worldbank.org/sdgatlas/goal-9-industry-innovation-and-infrastructure/?lang=en</a> [Accessed 14 June 2026].</li>
+                        <li>Sustainable Development Goals (SDG 9) | United Nations Western Europe. (no date). Available at: <a href="https://unric.org/en/sdg-9/">https://unric.org/en/sdg-9/</a>  [Accessed 20 June 2026].</li>
+                        <li>W3Schools (2026),<i>JavaScript Tutorial</i>Available at: <a href="https://www.w3schools.com/js/">https://www.w3schools.com/js/</a>[Accessed 22 June 2026].</li>
+                        <li>Microsoft Copilot (2026) Image generated using Microsoft Copilot [AI tool]. <i>Microsoft.</i> Available at: <a href="https://copilot.microsoft.com">https://copilot.microsoft.com</a> [Accessed 23 June 2026].</i>
+                        <li>Lovable AI (2026) Image generated using Lovable AI [AI tool]. <i>Lovable.</i> Available at: <a href="https://lovable.dev">https://lovable.dev</a> [Accessed 23 June 2026].</li>
+                    </ul>
+            </section>
+
+            <p class="top"><a href="#top">Go top</a></p>
+        </main>
+
+        <!-- Sidebar area -->
+        <aside id="side_bar_outer_nav">
+            <h3>Core pages developed:</h3>
+
+        <!-- Customize this to the role you undertook. Keep only the list items you were responsible to develop, delete the rest -->
+            <ul class="top-level-ul">
+                <!-- Keep only the list items you were responsible to develop, delete the rest and update the links to the corresponding markers -->
+                <ul>
+                        <li><a href="#home">Home page </a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#ais">Action Impact Simulator</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#content">Content Pages</a></li>
+                        <li><a href="#sitemap">Sitemap</a></li>
+                    </ul>
+                <li><a href="#challenge">Challenges and Lessons Learned</a></li>
+                <li><a href="#compliance">Compliance</a></li>
+                <li><a href="#ref">References</a></li>
+            </ul>
+        </aside>
+    </div>
+
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+
+          <div class="brand">
+            <span class="brand-sdg">SDG</span>
+            <span class="brand-num">09</span>
+          </div>
+
+          <p>Building a smarter, more sustainable future through innovation, industry, and resilient infrastructure.</p>
+        </div>
+
+        <div>
+          <p>Quick links</p>
+
+          <ul class="footer-links">
+            <li><a href="./pageEditor.html">Page Editor</a></li>
+            <li><a href="./home.html">Home Page</a></li>
+            <li><a href="./sitemap.html">SiteMap</a></li>
+          </ul>
+
+        </div>
+
+        <div>
+
+          <p class="footer-head">Personal Project Inspired from a Coursework</p>
+          <p class="footer-title">SDG 9 Website Project</p>
+          <p class="footer-desc">UN Sustainable Development Goals</p>
+        
+        </div>
+
+        <div>
+
+          <p class="footer-head">Made By</p>
+          <p class="footer-title">Dinod Maneesha Randil Peiris</p>
+          <p class="footer-desc"><a href="./contact.html" style="color:rgba(243, 239, 225, 0.8);">Click to Contact Me</a></p>
+        
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 SDG 9 Website</p>
+        <p>Made with care, for the goals.</p>
+      </div>
+
+    </footer>
+
+    <script src="./js/nav_bar.js"></script>
+</body>
+</html>

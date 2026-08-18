@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Action Impact Simulator — SDG 9</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    
+    <link rel="stylesheet" href="./css/ais.css" />
+    <link rel="stylesheet" href="./css/global.css" />
+  </head>
+  <body>
+    <header id="nav">
+      <div class="nav-inner">
+        <h1 class="brand">
+          <span class="brand-sdg">SDG</span>
+          <span class="brand-num">09</span>
+        </h1>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Open navigation">☰</button>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="./home.html">Home</a>
+          <a href="./gallery.html">Gallery</a>
+          <a href="./ais.html" class="active">AIS</a>
+          <a href="./contact.html">Contact</a>
+          <div class="nav-item">
+            <a href="#" class="nav-drop-trigger">Content</a>
+            <div class="dropdown-menu">
+              <a href="./content1.html">Content 1</a>
+              <a href="./content2.html">Content 2</a>
+              <a href="./content3.html">Content 3</a>
+              <a href="./content4.html">Content 4</a>
+            </div>
+          </div>
+          <a href="./sitemap.html">Sitemap</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero: no background image, gradient + type only -->
+      <section class="hero">
+        <div class="dots"></div>
+        <div class="hero-inner">
+          <div>
+            <div class="chip"><i></i>SDG 09 · Interactive</div>
+            <h1>Action Impact <em>Simulator.</em></h1>
+            <p class="lede">Choose the actions you would fund across infrastructure, industry, and innovation. Every choice adds points — and the world behind the cards changes with them.</p>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>09</dt><dd>actions</dd></div>
+            <div><dt>16</dt><dd>max points</dd></div>
+            <div><dt>03</dt><dd>impact tiers</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Simulator: background image sits here, below the hero -->
+      <section class="sim">
+        <div class="sim-bg" data-tier="0" style="background-image:url('./assets/tier-1.jpg')"></div>
+        <div class="sim-bg" data-tier="1" style="background-image:url('./assets/tier-2.jpg')"></div>
+        <div class="sim-bg" data-tier="2" style="background-image:url('./assets/tier-3.jpg')"></div>
+        <div class="sim-scrim"></div>
+        <div class="sim-inner">
+          <div class="sim-head">
+            <div>
+              <p class="eyebrow accent">Step 01 — Select actions</p>
+              <h2>Nine actions. 16 points on the table.</h2>
+              <p class="sim-sub">Tap a card to fund it. The scene shifts as your score crosses each impact tier.</p>
+            </div>
+            <button id="reset" class="btn-ghost">↺ Reset</button>
+          </div>
+
+          <div class="sim-grid">
+            <div class="cards" id="cards"></div>
+            <aside class="panel-wrap">
+              <div class="panel">
+                <p class="eyebrow">Step 02 — Simulated impact</p>
+                <div class="score"><strong id="score">0</strong><span>/ 16 points</span></div>
+                <div class="bar"><div class="bar-fill" id="scoreBar" style="width:0%"></div></div>
+                <div class="tier">
+                  <div class="tier-top"><p class="tier-label" id="tierLabel">Baseline</p><span id="tierRange">0–5 points</span></div>
+                  <p id="tierVerdict"></p>
+                </div>
+                <dl class="metrics" id="metrics"></dl>
+                <p class="fineprint">Figures are illustrative projections for a mid-sized region, scaled to your selection — a teaching model, not a forecast.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="legend">
+        <div class="wrap">
+          <p class="eyebrow">Impact tiers</p>
+          <h2>Three futures, decided by how much you invest.</h2>
+          <div class="legend-grid" id="legend"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+
+          <div class="brand">
+            <span class="brand-sdg">SDG</span>
+            <span class="brand-num">09</span>
+          </div>
+
+          <p>Building a smarter, more sustainable future through innovation, industry, and resilient infrastructure.</p>
+        </div>
+
+        <div>
+          <p>Quick links</p>
+
+          <ul class="footer-links">
+            <li><a href="./pageEditor.html">Page Editor</a></li>
+            <li><a href="./home.html">Home Page</a></li>
+            <li><a href="./sitemap.html">SiteMap</a></li>
+          </ul>
+
+        </div>
+
+        <div>
+
+          <p class="footer-head">Personal Project Inspired from a Coursework</p>
+          <p class="footer-title">SDG 9 Website Project</p>
+          <p class="footer-desc">UN Sustainable Development Goals</p>
+        
+        </div>
+
+        <div>
+
+          <p class="footer-head">Made By</p>
+          <p class="footer-title">Dinod Maneesha Randil Peiris</p>
+          <p class="footer-desc"><a href="./contact.html">Click to Contact Me</a></p>
+        
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 SDG 9 Website</p>
+        <p>Made with care, for the goals.</p>
+      </div>
+
+    </footer>
+
+    <script src="./js/nav_bar.js"></script>
+    <script src="./js/ais.js"></script>
+  </body>
+</html>

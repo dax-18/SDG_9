@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Innovation Gallery — SDG 9</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Fira+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="./css/gallery.css" />
+    <link rel="stylesheet" href="./css/global.css" />
+  </head>
+
+  <body>
+    <header id="nav">
+      <div class="nav-inner">
+        <h1 class="brand">
+          <span class="brand-sdg">SDG</span>
+          <span class="brand-num">09</span>
+        </h1>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Open navigation">☰</button>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="./home.html">Home</a>
+          <a href="./gallery.html" class="active">Gallery</a>
+          <a href="./ais.html">AIS</a>
+          <a href="./contact.html">Contact</a>
+          <div class="nav-item">
+            <a href="#" class="nav-drop-trigger">Content</a>
+            <div class="dropdown-menu">
+              <a href="./content1.html">Content 1</a>
+              <a href="./content2.html">Content 2</a>
+              <a href="./content3.html">Content 3</a>
+              <a href="./content4.html">Content 4</a>
+            </div>
+          </div>
+          <a href="./sitemap.html">Sitemap</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-dots"></div>
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <div class="chip"><span class="chip-dot"></span>SDG 09 · Visual Index</div>
+            <h1>Innovation <em>gallery.</em></h1>
+            <p>Nine stories on infrastructure, industry, and technology shaping a more sustainable future. Select an image to explore its impact.</p>
+          </div>
+          <dl class="stats">
+            <div><dt>09</dt><dd>stories</dd></div>
+            <div><dt>04</dt><dd>themes</dd></div>
+            <div><dt>01</dt><dd>goal</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <div class="filters">
+        <div class="filters-inner" id="filters">
+          <button class="filter active" data-filter="All">All</button>
+          <button class="filter" data-filter="Energy">Energy</button>
+          <button class="filter" data-filter="Mobility">Mobility</button>
+          <button class="filter" data-filter="Digital">Digital</button>
+          <button class="filter" data-filter="Industry">Industry</button>
+          <span class="filters-hint">Click any image</span>
+        </div>
+      </div>
+
+      <section class="grid-wrap">
+        <div class="grid" id="grid"></div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+
+          <div class="brand">
+            <span class="brand-sdg">SDG</span>
+            <span class="brand-num">09</span>
+          </div>
+
+          <p>Building a smarter, more sustainable future through innovation, industry, and resilient infrastructure.</p>
+        </div>
+
+        <div>
+          <p>Quick links</p>
+
+          <ul class="footer-links">
+            <li><a href="./pageEditor.html">Page Editor</a></li>
+            <li><a href="./home.html">Home Page</a></li>
+            <li><a href="./sitemap.html">SiteMap</a></li>
+          </ul>
+
+        </div>
+
+        <div>
+
+          <p class="footer-head">Personal Project Inspired from a Coursework</p>
+          <p class="footer-title">SDG 9 Website Project</p>
+          <p class="footer-desc">UN Sustainable Development Goals</p>
+        
+        </div>
+
+        <div>
+
+          <p class="footer-head">Made By</p>
+          <p class="footer-title">Dinod Maneesha Randil Peiris</p>
+          <p class="footer-desc"><a href="./contact.html">Click to Contact Me</a></p>
+        
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 SDG 9 Website</p>
+        <p>Made with care, for the goals.</p>
+      </div>
+
+    </footer>
+
+    <div class="lightbox" id="lightbox" hidden>
+      <div class="lightbox-card" id="lightboxCard">
+        <div class="lightbox-media">
+          <img id="lbImg" alt="" />
+          <span class="chip theme" id="lbTheme"></span>
+        </div>
+        <div class="lightbox-body">
+          <p class="kicker">Field note</p>
+          <h2 id="lbTitle"></h2>
+          <p id="lbDesc"></p>
+          <div class="lightbox-actions">
+            <div class="arrows">
+              <button id="lbPrev" aria-label="Previous">‹</button>
+              <button id="lbNext" aria-label="Next">›</button>
+            </div>
+            <button class="btn-primary" id="lbClose">Close</button>
+          </div>
+        </div>
+        <button class="lightbox-x" id="lbX" aria-label="Close">✕</button>
+      </div>
+    </div>
+
+    <script src="./js/gallery.js"></script>
+    <script src="./js/nav_bar.js"></script>
+  </body>
+</html>
